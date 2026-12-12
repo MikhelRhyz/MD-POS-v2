@@ -3,6 +3,7 @@ import { loadBtn } from "./loadBtn.js";
 import { filterStock } from "./filterStock.js";
 import { placeOrder } from "./placeOrder.js";
 import { loadOrders } from "./loadOrders.js";
+import { addDrinks } from "./addDrinks.js";
 
 const findByIdBtn = document.querySelector("#findByIdBtn");
 const loadMenuBtn = document.querySelector("#loadMenuBtn");
@@ -10,6 +11,7 @@ const maxStockInput = document.querySelector("#maxStockInput");
 const filterStockBtn = document.querySelector("#filterStockBtn");
 const loadOrdersBtn = document.querySelector("#loadOrdersBtn");
 const placeOrderBtn = document.querySelector("#placeOrderBtn");
+const addDrinkBtn = document.querySelector("#addDrinkBtn");
 
 findByIdBtn.addEventListener("click", findById);
 
@@ -24,3 +26,5 @@ if (filterStockBtn && maxStockInput) {
 placeOrderBtn.addEventListener("click", placeOrder);
 
 loadOrdersBtn.addEventListener("click", loadOrders);
+
+addDrinkBtn.addEventListener("click", addDrinks);

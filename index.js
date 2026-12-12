@@ -91,6 +91,29 @@ app.get("/orders", (req, res) => {
   res.status(200).json(orders);
 });
 
+app.post("/drinks", (req, res) => {
+  const { name, price, stock } = req.body;
+
+  if (typeof name !== "string" || name.trim() === "") {
+    return res.status(400).json({ error: "name cannot be empty and include letters only " })
+  }
+
+  if (Number.isNaN(price) || price <= 0) {
+    return res.status(400).json({ error: "Price must be a valid number greater than 0" })
+  }
+
+  if (!Number.isInteger(stock) || stock < 0) {
+    return res.status(400).json({ error: "stock must be a valid whole number 0 or greater" })
+  }
+
+  const nextId = drinks.length > 0 ? Math.max(...drinks.map((d) => d.id)) + 1 : 1;
+  const nextItem = { id: nextId, name: name, price: price, stock: stock };
+
+  drinks.push(nextItem);
+
+  res.status(201).json("item added");
+})
+
 app.listen(PORT, () => {
   console.log(`MD Refreshments server running at http://localhost:${PORT}`);
 });
