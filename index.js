@@ -114,6 +114,35 @@ app.post("/drinks", (req, res) => {
   res.status(201).json("item added");
 })
 
+app.patch(`/drinks/:id`, (req, res) => {
+  const id = Number(req.params.id);
+  const target = drinks.find((d) => d.id === id);
+
+
+  if (req.body.price !== undefined) {
+    const newPrice = Number(req.body.price);
+    
+    if (Number.isNaN(newPrice) || newPrice <= 0) {
+      return res.status(400).json({ error: "price must be greater than 0" });
+    }
+
+    target.price = newPrice;
+  }
+
+  if (req.body.stock !== undefined) {
+    const newStock = Number(req.body.stock);
+    console.log(newStock);
+    if (!Number.isInteger(newStock) || newStock < 0) {
+      return res.status(400).json({ error: "Stock must be a whole number of 0 or more" });
+    }
+
+    target.stock = newStock;
+  }
+
+  res.status(200).json(target);
+
+});
+
 app.listen(PORT, () => {
   console.log(`MD Refreshments server running at http://localhost:${PORT}`);
 });

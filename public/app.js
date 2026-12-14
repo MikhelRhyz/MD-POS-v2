@@ -4,6 +4,7 @@ import { filterStock } from "./filterStock.js";
 import { placeOrder } from "./placeOrder.js";
 import { loadOrders } from "./loadOrders.js";
 import { addDrinks } from "./addDrinks.js";
+import { updateDrink } from "./updateDrink.js";
 
 const findByIdBtn = document.querySelector("#findByIdBtn");
 const loadMenuBtn = document.querySelector("#loadMenuBtn");
@@ -12,6 +13,7 @@ const filterStockBtn = document.querySelector("#filterStockBtn");
 const loadOrdersBtn = document.querySelector("#loadOrdersBtn");
 const placeOrderBtn = document.querySelector("#placeOrderBtn");
 const addDrinkBtn = document.querySelector("#addDrinkBtn");
+const updateDrinkBtn = document.querySelector("#updateDrinkBtn");
 
 findByIdBtn.addEventListener("click", findById);
 
@@ -28,3 +30,5 @@ placeOrderBtn.addEventListener("click", placeOrder);
 loadOrdersBtn.addEventListener("click", loadOrders);
 
 addDrinkBtn.addEventListener("click", addDrinks);
+
+updateDrinkBtn.addEventListener("click", updateDrink);
