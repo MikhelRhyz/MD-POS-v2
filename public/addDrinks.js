@@ -19,7 +19,9 @@ export const addDrinks = async () => {
     });
 
     const data = await res.json();
-    outputBox.textContent = `Status: ${res.status} \n
-    ${data}
-  `;
+    if (res.ok) {
+        outputBox.textContent = `${data.drink.name} ${data.message}.`;
+    } else {
+        outputBox.textContent = `${data.error}`;
+    }
 }

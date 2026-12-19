@@ -8,8 +8,8 @@ export const updateDrink = async () => {
     const newPrice = updatePriceInput.value;
     const updateStock = updateStockInput.value;
 
-    if(drinkId <= 0){
-        return  outputBox.textContent = `enter a valid drink id.`
+    if (drinkId <= 0 || !Number.isInteger(drinkId)) {
+        return outputBox.textContent = `enter a valid drink id.`
     }
 
     const res = await fetch(`/drinks/${drinkId}`, {
